@@ -1,0 +1,92 @@
+﻿@model List<UserManagement.Models.User>
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+
+    <!-- Top Cards -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow text-center p-3 bg-primary text-white">
+                <h5>Total Users</h5>
+                <h2>@ViewBag.Count</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center p-3 bg-success text-white">
+                <h5>Create New User</h5>
+                <a asp-controller="User" asp-action="Create"
+                   class="btn btn-light mt-2">+ Add User</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center p-3 bg-warning text-dark">
+                <h5>View All Users</h5>
+                <a asp-controller="User" asp-action="Index"
+                   class="btn btn-dark mt-2">User List</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Last 5 Users Table -->
+    <div class="card shadow p-3">
+        <h4 class="mb-3">Last 5 Added Users</h4>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Country</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(u.ImagePath))
+                                {
+                                    <img src="@u.ImagePath"
+                                         width="40"
+                                         height="40"
+                                         style="border-radius:50%;object-fit:cover;" />
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+
+                            <td>@u.UserName</td>
+                            <td>@u.Email</td>
+                            <td>@u.Country</td>
+                            <td>@u.CreatedDate.ToString("dd-MM-yyyy")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No Recent Users
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</div>

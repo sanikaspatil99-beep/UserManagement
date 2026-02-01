@@ -1,0 +1,12 @@
+# Build folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# User secrets
+appsettings.json
+
+# Logs
+*.log
